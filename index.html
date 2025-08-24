@@ -1,0 +1,583 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>From Aid Dependencies to African Architectures</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #0d1421 0%, #1a2332 50%, #2d4a63 100%);
+      color: white;
+      overflow: hidden;
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 90%;
+      max-width: 1200px;
+      padding: 40px;
+      text-align: center;
+      animation: slideIn 0.8s ease-in-out;
+    }
+
+    .slide.active { display: block; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(1);} to { transform: scale(1.02);} }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    h3 { font-size: 1.8rem; margin-bottom: 25px; color: #ff6b35; }
+
+    .subtitle {
+      font-size: 1.4rem;
+      margin-bottom: 30px;
+      color: #a8c8ec;
+      font-style: italic;
+    }
+
+    .big-number {
+      font-size: 4rem;
+      color: #ff6b35;
+      font-weight: bold;
+      text-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+      display: inline-block;
+      margin: 20px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 30px rgba(255, 107, 53, 0.5); }
+      to { text-shadow: 0 0 40px rgba(255, 107, 53, 0.8), 0 0 60px rgba(255, 107, 53, 0.3); }
+    }
+
+    .shift-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: 30px 0;
+      align-items: center;
+    }
+
+    .shift-text { text-align: left; }
+
+    .shift-visual {
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .pyramid {
+      width: 0; height: 0;
+      border-left: 80px solid transparent;
+      border-right: 80px solid transparent;
+      border-bottom: 120px solid #ff6b35;
+      transition: transform 1s ease-in-out, border-bottom-color .6s ease;
+    }
+    .pyramid.flipped {
+      transform: rotate(180deg);
+      border-bottom-color: #ffd700;
+    }
+
+    .factory-icon {
+      font-size: 5rem;
+      color: #ffd700;
+      animation: rotate 10s linear infinite;
+    }
+    @keyframes rotate { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+    .multiplication { font-size: 2rem; color: #a8c8ec; }
+    .multiplication span { color: #ff6b35; font-weight: bold; }
+
+    .curve {
+      width: 200px; height: 100px;
+      border: 3px solid #ffd700; border-radius: 50%;
+      border-top-color: #ff6b35; border-right-color: #ff6b35;
+      position: relative;
+    }
+    .curve::after {
+      content: "median";
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffd700; font-weight: bold;
+    }
+
+    .network {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px; width: 100%;
+      justify-items: center;
+      padding-top: 10px;
+    }
+    .node {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #ff6b35; position: relative;
+      animation: networkPulse 2s ease-in-out infinite alternate;
+    }
+    .node::before {
+      content: '';
+      position: absolute; width: 2px; height: 30px; background: #ffd700;
+      left: 50%; transform: translateX(-50%); top: -35px;
+    }
+    @keyframes networkPulse {
+      from { transform: scale(1); box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+      to { transform: scale(1.1); box-shadow: 0 0 30px rgba(255, 107, 53, 0.8); }
+    }
+
+    .key-stats {
+      display: flex; justify-content: space-around; margin: 40px 0; flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; margin: 10px; }
+    .stat-number { font-size: 2.5rem; color: #ff6b35; font-weight: bold; }
+    .stat-label { font-size: 1rem; color: #a8c8ec; margin-top: 5px; }
+
+    .quote {
+      font-size: 1.8rem; font-style: italic; color: #ffd700; text-align: center;
+      margin: 40px 0; padding: 30px; background: rgba(255, 215, 0, 0.1);
+      border-left: 5px solid #ffd700; border-radius: 10px;
+    }
+
+    .navigation {
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 15px; z-index: 9;
+    }
+    .nav-btn {
+      background: rgba(255, 107, 53, 0.8);
+      color: white; border: none; padding: 12px 24px; border-radius: 25px;
+      cursor: pointer; transition: all 0.3s ease; font-weight: bold;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 107, 53, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+    }
+
+    .slide-counter {
+      position: fixed; top: 30px; right: 30px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px 20px; border-radius: 20px; color: #a8c8ec; z-index: 9;
+    }
+
+    .bullet-points {
+      text-align: left;
+      margin: 30px auto; max-width: 800px;
+      list-style: none;
+    }
+    .bullet-points li {
+      margin: 15px 0; font-size: 1.1rem; color: #a8c8ec;
+      padding-left: 10px; border-left: 3px solid #ff6b35;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, rgba(255, 215, 0, 0.3) 0%, rgba(255, 107, 53, 0.3) 100%);
+      padding: 3px 8px; border-radius: 5px; font-weight: bold;
+    }
+
+    .forest-animation {
+      width: 100%; height: 200px; position: relative; overflow: hidden;
+      border-radius: 14px; border: 2px dashed rgba(255, 215, 0, 0.25);
+      margin-top: 10px;
+    }
+    .tree {
+      position: absolute; bottom: 0; width: 20px; background: #8B4513;
+      animation: grow 3s ease-out forwards;
+      border-radius: 6px 6px 0 0;
+    }
+    .tree::before {
+      content: ''; position: absolute; top: -40px; left: -15px;
+      width: 50px; height: 40px; background: #228B22; border-radius: 50%;
+      box-shadow: 0 0 20px rgba(34,139,34,0.35);
+    }
+    @keyframes grow { from { height: 0; } to { height: 100px; } }
+
+    .cta-section {
+      background: rgba(255, 107, 53, 0.1);
+      padding: 40px; border-radius: 20px;
+      border: 2px solid rgba(255, 107, 53, 0.3); margin: 30px 0;
+      text-align: left;
+    }
+    .cta-section h3 { color: #ffd700; margin-bottom: 16px; }
+    .cta-section ul { margin-left: 18px; }
+    .cta-section li { margin: 10px 0; color: #a8c8ec; }
+
+    .cta-buttons {
+      margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .cta-btn {
+      background: rgba(255, 215, 0, 0.95);
+      color: #1a2332; border: none; padding: 12px 18px; border-radius: 12px;
+      font-weight: bold; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255,215,0,.35); }
+
+    /* responsive */
+    @media (max-width: 980px) {
+      h1 { font-size: 2.6rem; }
+      h2 { font-size: 2rem; }
+      .shift-container { grid-template-columns: 1fr; gap: 20px; }
+      .shift-visual { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-counter">
+    <span id="slideNumber">1</span> / <span id="totalSlides">8</span>
+  </div>
+
+  <div class="slideshow-container">
+    <!-- Slide 1: Title / WOW Opener -->
+    <div class="slide active" data-slide="1">
+      <h1>FROM AID DEPENDENCIES<br/>TO AFRICAN ARCHITECTURES</h1>
+      <div class="subtitle">Reimagining National Development Banks as Architects of Transformation</div>
+
+      <div class="key-stats">
+        <div class="stat-item">
+          <div class="stat-number">$100B</div>
+          <div class="stat-label">IDA21 Record</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">300M</div>
+          <div class="stat-label">Mission 300 Target</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">55,553</div>
+          <div class="stat-label">UDB Jobs Created</div>
+        </div>
+      </div>
+
+      <div class="quote">
+        “We're still designing African solutions in Washington conference rooms.<br/>Today, we flip the script.”
+      </div>
+    </div>
+
+    <!-- Slide 2: Shift 1 -->
+    <div class="slide" data-slide="2">
+      <h2>SHIFT 1: FROM BRETTON WOODS TO AFRICAN WOODS</h2>
+      <div class="shift-container">
+        <div class="shift-text">
+          <h3>The Problem</h3>
+          <ul class="bullet-points">
+            <li>IDA21 achieved <span class="highlight">$100B</span>, but donor contributions flat at <span class="highlight">$23.7B</span></li>
+            <li>Africa gets ~50% of IDA funding despite 60% of extreme poor</li>
+            <li>Futures designed in other people’s boardrooms</li>
+          </ul>
+          <h3>The Opportunity</h3>
+          <ul class="bullet-points">
+            <li>Mission 300 mobilized <span class="highlight">$4.65B</span> from IsDB with African co-leadership</li>
+            <li>UDB’s Islamic finance partnerships show alternative models work</li>
+            <li>South–South partnerships scale when African institutions lead</li>
+          </ul>
+        </div>
+        <div class="shift-visual">
+          <div class="pyramid" id="pyramid1" aria-label="Inverting pyramid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Shift 2 -->
+    <div class="slide" data-slide="3">
+      <h2>SHIFT 2: FROM PIPELINE TO PLATFORM THINKING</h2>
+      <div class="shift-container">
+        <div class="shift-text">
+          <h3>The Innovation: Project Preparation Factories</h3>
+          <ul class="bullet-points">
+            <li><span class="highlight">UGX 100bn</span> multi-year PPF envelope</li>
+            <li>Target: <span class="highlight">500 enterprises</span> investment-ready by 2027</li>
+            <li>ROI: Every $1 in PPF unlocks <span class="highlight">$5–8</span> private capital</li>
+            <li>Template replication: Rwanda’s Ireme (green prep + credit)</li>
+          </ul>
+          <div class="quote" style="font-size: 1.4rem; margin-top: 20px;">
+            “Bankability is built, not found — PPFs are the factory floor.”
+          </div>
+        </div>
+        <div class="shift-visual">
+          <div class="factory-icon" role="img" aria-label="Factory gear">⚙️</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Shift 3 -->
+    <div class="slide" data-slide="4">
+      <h2>SHIFT 3: FROM CROWDING OUT TO MULTIPLYING IMPACT</h2>
+      <div class="shift-container">
+        <div class="shift-text">
+          <h3>The Science of Guarantees</h3>
+          <ul class="bullet-points">
+            <li>OECD: ~<span class="highlight">20%</span> of guarantees can crowd out if poorly designed</li>
+            <li>Solution: time-bound sunsets + performance pricing</li>
+            <li>Uganda model: AGF–Centenary structure showing ~<span class="highlight">3×</span> multiplier</li>
+          </ul>
+          <h3>Innovation Menu</h3>
+          <ul class="bullet-points">
+            <li>Partial Credit Guarantees: <span class="highlight">UGX 500bn</span> targeting 50% women/youth</li>
+            <li>Portfolio guarantees for agro-processing, housing</li>
+            <li>First-loss facilities with Mission 300</li>
+            <li>Blended refinancing with IDA PSW</li>
+          </ul>
+        </div>
+        <div class="shift-visual">
+          <div class="multiplication" id="multibox">$1 guarantee × <span id="multVal">3.2</span> = <span id="multOut">$3.2</span> private investment</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Shift 4 -->
+    <div class="slide" data-slide="5">
+      <h2>SHIFT 4: FROM REPORTING MEANS TO MEASURING MEDIANS</h2>
+      <div class="shift-container">
+        <div class="shift-text">
+          <h3>The Inclusivity Challenge</h3>
+          <ul class="bullet-points">
+            <li>Too many NDB stories benefit the <span class="highlight">top decile</span> of firms</li>
+            <li>“Inclusive transformation” risks elite capture</li>
+            <li>We need metrics that reflect the majority</li>
+          </ul>
+          <h3>Methodology Shift</h3>
+          <ul class="bullet-points">
+            <li>Report <span class="highlight">median</span> job creation, not just totals</li>
+            <li>Track value-chain inclusion (smallholders connected)</li>
+            <li>Map geographic spread (urban–rural)</li>
+            <li>Climate justice: who bears costs vs. who benefits?</li>
+          </ul>
+        </div>
+        <div class="shift-visual">
+          <div class="curve" aria-label="Median curve"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Shift 5 -->
+    <div class="slide" data-slide="6">
+      <h2>SHIFT 5: FROM BILATERAL TO BASIN THINKING</h2>
+      <div class="shift-container">
+        <div class="shift-text">
+          <h3>The Regional Multiplication</h3>
+          <ul class="bullet-points">
+            <li>East Africa: a <span class="highlight">$240B+</span> economy needs cross-border capital plumbing</li>
+            <li>Today: 17 NDBs in silos → duplicated costs, thin deal flow, FX mismatches</li>
+            <li>Tomorrow: federated financing for regional value chains</li>
+          </ul>
+          <h3>Architecture to Build</h3>
+          <ul class="bullet-points">
+            <li><span class="highlight">UDB as regional hub</span> leveraging AADFI Chair</li>
+            <li><span class="highlight">Cross-border syndications</span> (e.g., $500m with EADB)</li>
+            <li><span class="highlight">Knowledge platform</span>: monthly CEO exchanges, shared pipeline data</li>
+            <li><span class="highlight">Guarantee portability</span> (AGF model) across borders</li>
+          </ul>
+        </div>
+        <div class="shift-visual">
+          <div class="network" aria-label="Regional network">
+            <div class="node" title="UDB"></div>
+            <div class="node" title="BRD"></div>
+            <div class="node" title="TADB"></div>
+            <div class="node" title="KDC"></div>
+            <div class="node" title="TDB"></div>
+            <div class="node" title="EADB"></div>
+            <div class="node" title="AGF"></div>
+            <div class="node" title="AfDB"></div>
+            <div class="node" title="IFC/MIGA"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: The Forest -->
+    <div class="slide" data-slide="7">
+      <h2>THE FOREST: ARCHITECTURES, NOT ONE-OFF TREES</h2>
+      <p class="subtitle">Shared soil, mycelial networks, overlapping canopies — scale through intelligence, not size alone.</p>
+
+      <div class="key-stats">
+        <div class="stat-item">
+          <div class="stat-number">5–8×</div>
+          <div class="stat-label">PPF Crowd-in ROI</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3×</div>
+          <div class="stat-label">Guarantee Multiplier</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">LCY</div>
+          <div class="stat-label">Hedge by Design</div>
+        </div>
+      </div>
+
+      <div class="forest-animation" id="forest"></div>
+
+      <div class="quote" style="margin-top:28px;">
+        “From roots to fruits — Africa’s NDBs must grow as a living ecosystem of inclusive transformation.”
+      </div>
+    </div>
+
+    <!-- Slide 8: Closing CTA -->
+    <div class="slide" data-slide="8">
+      <h2>CALL TO ACTION — NEXT 90 DAYS</h2>
+      <div class="cta-section">
+        <h3>Commitments</h3>
+        <ul>
+          <li>Authorize a <span class="highlight">multi-year PPF envelope</span> (UGX 100bn) aligned to NDP IV PIAPs</li>
+          <li>Stand up a <span class="highlight">Uganda Green Investment Facility</span> (taxonomy-aligned) with AGF/IFC/MIGA</li>
+          <li>Scale <span class="highlight">LCY guarantees</span> with local banks (women/youth/green MSMEs)</li>
+          <li>Adopt a <span class="highlight">Median Impact Scorecard</span>: jobs, domestic value-add, FX, taxes, emissions</li>
+        </ul>
+
+        <div class="cta-buttons">
+          <button class="cta-btn" id="prevBtn2" aria-label="Previous slide">⟵ Back</button>
+          <button class="cta-btn" id="restartBtn" aria-label="Restart deck">⟲ Restart</button>
+          <button class="cta-btn" id="nextBtn2" aria-label="Next slide">Next ⟶</button>
+        </div>
+      </div>
+
+      <div class="quote">
+        “Bankability is built, not found — and inclusive transformation is a balance-sheet question.”
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="navigation" aria-label="Slide navigation">
+    <button class="nav-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+    <button class="nav-btn" id="nextBtn" aria-label="Next slide">Next →</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const slideNumberEl = document.getElementById('slideNumber');
+      const totalSlidesEl = document.getElementById('totalSlides');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn2 = document.getElementById('prevBtn2');
+      const nextBtn2 = document.getElementById('nextBtn2');
+      const restartBtn = document.getElementById('restartBtn');
+
+      let current = 0;
+      totalSlidesEl.textContent = slides.length;
+
+      function showSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        current = index;
+        slideNumberEl.textContent = index + 1;
+
+        triggerSlideEffects(index);
+      }
+
+      function triggerSlideEffects(index) {
+        // Slide 2: flip pyramid on entry
+        const pyramid = document.getElementById('pyramid1');
+        if (pyramid) {
+          if (index === 1) {
+            pyramid.classList.remove('flipped');
+            void pyramid.offsetWidth; // reflow
+            setTimeout(() => pyramid.classList.add('flipped'), 120);
+          } else {
+            pyramid.classList.remove('flipped');
+          }
+        }
+
+        // Slide 4: animate multiplier
+        if (index === 3) {
+          const multVal = document.getElementById('multVal');
+          const multOut = document.getElementById('multOut');
+          if (multVal && multOut) {
+            const val = (Math.random() * 0.8 + 2.8).toFixed(1); // 2.8–3.6
+            multVal.textContent = val;
+            multOut.textContent = '$' + (1 * parseFloat(val)).toFixed(1);
+          }
+        }
+
+        // Slide 7: grow a forest once
+        if (index === 6) {
+          const forest = document.getElementById('forest');
+          if (forest && !forest.dataset.spawned) {
+            forest.dataset.spawned = '1';
+            spawnForest(forest, 18);
+          }
+        }
+      }
+
+      function spawnForest(container, count) {
+        const h = container.clientHeight;
+        for (let i = 0; i < count; i++) {
+          const tree = document.createElement('div');
+          tree.className = 'tree';
+          const left = Math.random() * 95;
+          const delay = (Math.random() * 1.8).toFixed(2) + 's';
+          const height = 60 + Math.random() * (h - 60);
+          tree.style.left = left + '%';
+          tree.style.animationDelay = delay;
+          tree.style.height = '0px';
+          setTimeout(() => { tree.style.height = height + 'px'; }, 10);
+          container.appendChild(tree);
+        }
+      }
+
+      function next() { showSlide(current + 1); }
+      function prev() { showSlide(current - 1); }
+
+      // buttons
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+      if (prevBtn2) prevBtn2.addEventListener('click', prev);
+      if (nextBtn2) nextBtn2.addEventListener('click', next);
+      if (restartBtn) restartBtn.addEventListener('click', () => showSlide(0));
+
+      // keyboard
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') next();
+        if (e.key === 'ArrowLeft'  || e.key === 'PageUp') prev();
+        if (e.key.toLowerCase() === 'home') showSlide(0);
+        if (e.key.toLowerCase() === 'end')  showSlide(slides.length - 1);
+      });
+
+      // click micro-animations
+      const multibox = document.getElementById('multibox');
+      if (multibox) multibox.addEventListener('click', () => triggerSlideEffects(3));
+      const pyramid = document.getElementById('pyramid1');
+      if (pyramid) pyramid.addEventListener('click', () => pyramid.classList.toggle('flipped'));
+
+      // init
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
+```
